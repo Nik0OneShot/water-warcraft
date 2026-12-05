@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: NikoCraft Guard
+## Notes: The tank's guard (docs/TANKING.md): hold mouse button 4 to block or parry an enemy's telegraphed attacks from the front, and the guard bar. /ncguard
+## Author: NikoCraft
+## Version: 1.0
+## SavedVariables: NCGuardDB
+
+Guard.lua

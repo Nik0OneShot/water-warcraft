@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: NikoCraft Bars
+## Notes: A classless character's other resources - mana, rage, energy (runic power) - as tabs under the player frame, like the game's own mana tab. /ncbars
+## Author: NikoCraft
+## Version: 2.0
+## OptionalDeps: NikoCraftTalents
+## SavedVariables: NCBarsDB
+
+Bars.lua

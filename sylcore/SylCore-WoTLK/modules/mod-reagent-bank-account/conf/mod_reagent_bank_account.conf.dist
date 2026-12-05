@@ -1,0 +1,24 @@
+[worldserver]
+
+########################################
+# Reagent Bank Account Config
+########################################
+
+#    ReagentBankAccount.Enable
+#        Description: Enable the reagent banker
+#        Default:     0 - Disabled
+#                     1 - Enabled
+ReagentBankAccount.Enable = 1
+
+#    ReagentBankAccount.AccountWide
+#        Description: Enable the reagent banker's account-wide capabilities
+#        Default:     0 - Disabled
+#                     1 - Enabled
+ReagentBankAccount.AccountWide = 1
+
+#    ReagentBankAccount.MaxOptionsPerPage
+#        Description: Number of items shown per page in the reagent bank NPC menu
+#                     The default shows the maximum possible amount of banker options without having to scroll
+#        Default:     7
+#
+ReagentBankAccount.MaxOptionsPerPage = 7

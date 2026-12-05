@@ -1,0 +1,95 @@
+--[[
+    NikoCraft: NPCBots constants for Lua scripts.
+    Loaded automatically (extensions load before lua_scripts).
+
+    Usage:
+        RegisterBotEvent(BotEvents.ON_KILL, function(event, bot, victim) ... end)
+        if bot:HasBotRole(BotRoles.TANK) then ... end
+        bot:SetBotCommandState(BotCommand.STAY)
+]]
+
+-- RegisterBotEvent(event, function, shots)
+BotEvents = {
+    ON_SPAWN         = 1, -- (event, bot)
+    ON_DESPAWN       = 2, -- (event, bot)
+    ON_DEATH         = 3, -- (event, bot, killer)        killer may be nil
+    ON_KILL          = 4, -- (event, bot, victim)
+    ON_ENTER_COMBAT  = 5, -- (event, bot, target)
+    ON_HIRE          = 6, -- (event, player, bot)
+    ON_DISMISS       = 7, -- (event, player, bot, removeType)   see BotRemoveType
+    ON_RECEIVE_EMOTE = 8, -- (event, bot, player, textEmote)    TextEmotes id (e.g. 101 = /wave)
+    ON_LEVEL_CHANGE  = 9, -- (event, bot, oldLevel, newLevel)
+    ON_MILESTONE     = 10, -- (event, bot, owner, kind, value)    hired bots, see BotMilestone (NikoCraft bond)
+    ON_RIVAL_KILL    = 11, -- (event, bot, player, botWon, botKills, playerKills)   regular roaming bots (NikoCraft rivals)
+}
+
+-- bot:GetBotRoles() / bot:HasBotRole(mask)
+BotRoles = {
+    NONE        = 0x00000,
+    TANK        = 0x00001,
+    TANK_OFF    = 0x00002,
+    DPS         = 0x00004,
+    HEAL        = 0x00008,
+    RANGED      = 0x00010,
+    PARTY       = 0x00020,
+    MINING      = 0x00040,
+    HERBALISM   = 0x00080,
+    SKINNING    = 0x00100,
+    ENGINEERING = 0x00200,
+}
+
+-- bot:GetBotCommandState() / bot:HasBotCommandState(state) / bot:SetBotCommandState(state)
+BotCommand = {
+    STAY        = 0x00000001,
+    FOLLOW      = 0x00000002,
+    ATTACK      = 0x00000004,
+    COMBATRESET = 0x00000008,
+    FULLSTOP    = 0x00000010,
+    WALK        = 0x00000040,
+}
+
+-- ON_DISMISS removeType
+BotRemoveType = {
+    LOGOUT   = 0,
+    DISMISS  = 1,
+    UNSUMMON = 2,
+    UNBIND   = 3,
+    UNAFFORD = 4,
+}
+
+-- bot:GetBotClass()
+BotClass = {
+    WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5, DEATH_KNIGHT = 6,
+    SHAMAN = 7, MAGE = 8, WARLOCK = 9, DRUID = 11,
+    BLADEMASTER = 12, SPHYNX = 13, ARCHMAGE = 14, DREADLORD = 15, SPELLBREAKER = 16,
+    DARK_RANGER = 17, NECROMANCER = 18, SEA_WITCH = 19, CRYPT_LORD = 20,
+}
+
+-- bot:GetBotSkill() / bot:SetBotSkill(tier)   (NikoCraft skill tiers)
+BotSkill = {
+    NONE      = 0, -- skill tiers are turned off (NpcBot.NikoCraft.Skill.Enable = 0)
+    CASUAL    = 1,
+    VETERAN   = 2,
+    GLADIATOR = 3,
+}
+
+-- BotEvents.ON_MILESTONE kinds (NikoCraft bond / skill progression)
+BotMilestone = {
+    SKILL_RANK  = 1, -- value = new rank: 1 Seasoned, 2 Veteran, 3 Elite, 4 Gladiator
+    BOND_LEVEL  = 2, -- value = new bond level: 1 Companion, 2 Friend, 3 Close Friend, 4 Sworn Ally
+    KILLS       = 3, -- value = kills together (100, 500, 1000, 2500, 5000, 10000, 25000)
+    BOSSES      = 4, -- value = bosses together (1 = first boss, 10, 25, 50, 100, 250, 500)
+    LEVELS      = 5, -- value = levels gained together (5, 10, 20, 40, 60, 79)
+    HOURS       = 6, -- value = hours together (1, 5, 10, 24, 50, 100, 250)
+    BG_WINS     = 7, -- value = battleground wins together (1, 10, 25, 50, 100)
+    ARENA_WINS  = 8, -- value = arena wins together (1, 10, 25, 50, 100)
+    QUESTS      = 9, -- value = quests together (10, 50, 100, 250, 500, 1000)
+}
+
+-- rivalry levels: bot:GetBotRivalry(player).level, player:GetRivals()[i].level (NikoCraft rivals)
+BotRivalry = {
+    NONE    = 0,
+    GRUDGE  = 1, -- 1-2 encounters
+    RIVAL   = 2, -- 3-7
+    NEMESIS = 3, -- 8+
+}

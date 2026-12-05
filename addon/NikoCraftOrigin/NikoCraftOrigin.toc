@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: NikoCraft Origin
+## Notes: Choose your path (docs/FACTIONLESS.md): a new character's first login - the Alliance, the Horde or factionless, with any race. /origin
+## Author: NikoCraft
+## Version: 1.0
+
+Origin.lua

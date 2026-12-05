@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: NikoCraft
+## Notes: Manage your NPCBots in one window: roles, specs, gear, formation, tactics, professions and the NikoCraft info. /niko
+## Author: NikoCraft
+## Version: 1.0
+## SavedVariablesPerCharacter: NikoCraftDB
+
+Core.lua
+UI.lua

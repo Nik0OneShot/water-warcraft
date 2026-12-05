@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: NikoCraft Challenge
+## Notes: The window at a dungeon or raid portal (Normal, Heroic, Scaled to you, Mythic+, a roguelike run), the Mythic+ timer and the roguelike's run panel and boon cards.
+## Author: NikoCraft
+## Version: 1.0
+
+Challenge.lua

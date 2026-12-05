@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: NikoCraft Vigor
+## Notes: Hold Shift to sprint on your Vigor (docs/VIGOR.md). Shift+1 to Shift+= fire your action bar's buttons. /ncvigor
+## Author: NikoCraft
+## Version: 1.0
+
+Vigor.lua

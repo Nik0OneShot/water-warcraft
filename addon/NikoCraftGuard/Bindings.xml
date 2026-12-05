@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="NIKOCRAFT_GUARD" runOnUp="true" header="NIKOCRAFTGUARD">
+        NikoCraftGuard_Key(keystate)
+    </Binding>
+</Bindings>

@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: NikoCraft Trainer
+## Notes: Class trainers for the Adventurer: the game's trainer window lists every class's spells the trainer teaches you (the server sends the list).
+## Author: NikoCraft
+## Version: 1.0
+
+Trainer.lua

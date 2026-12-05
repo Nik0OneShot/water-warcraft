@@ -1,0 +1,30 @@
+# NikoCraft: only the source is tracked. Build output, dependencies, the database, game data, the server's binaries,
+# the WoW client and the release package are made or put on your own PC (README.md).
+
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/addon/
+!/sql/
+!/tools/
+!/sylcore/
+
+!/repack/
+/repack/*
+!/repack/Start-NikoCraft.bat
+!/repack/Stop-NikoCraft.bat
+!/repack/launcher/
+
+!/repack/mysql/
+/repack/mysql/*
+!/repack/mysql/my.ini
+
+!/repack/server/
+/repack/server/*
+!/repack/server/lua_scripts/
+/repack/server/lua_scripts/*
+!/repack/server/lua_scripts/nikocraft/
+
+__pycache__/
+/tools/wow-folder.txt

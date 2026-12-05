@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: NikoCraft Telegraphs
+## Notes: Every enemy's attack is telegraphed: the game's enemy cast bars on (target and nameplate), flashes for heavy hits and your dodges, and a radar of the shapes around you. /ntg
+## Author: NikoCraft
+## Version: 1.0
+## SavedVariables: NCTelegraphsDB
+
+Telegraphs.lua
+Incoming.lua

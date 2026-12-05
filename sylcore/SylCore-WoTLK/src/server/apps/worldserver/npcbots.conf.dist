@@ -1,0 +1,1908 @@
+################################################
+# NPCBots configuration file                   #
+################################################
+[npcbots]
+
+# Settings for trickerer's NPCBots (https://github.com/trickerer/AzerothCore-wotlk-with-NPCBots).
+# Loaded by the worldserver right after gameplay.conf; copy this file to npcbots.conf.
+# In the upstream fork these settings live at the end of worldserver.conf.dist.
+
+###################################################################################################
+# NPCBOT CONFIGURATION
+#
+#    NpcBot.Enable
+#        Description: Enables NpcBot system.
+#        Default:     1 - enable
+#                     0 - disable
+
+NpcBot.Enable = 1
+
+#
+#    NpcBot.LogToDB
+#        Description: Log bot events debug info to DB. Records will be kept up to 30 days
+#        Default:     1 - (Enable)
+#                     0 - (Disable)
+
+NpcBot.LogToDB = 1
+
+#
+#    NpcBot.MaxBots
+#        Description: Maximum number of bots allowed for players per level bracket:
+#                     0-9, 10-19, 20,29, ... , 70-79, 80+.
+#        Default:     1,1,1,1,1,1,1,1,1 - (1 for all levels)
+#                     0,1,2,3,4,5,6,7,8 - (1 per 10 levels)
+#        Max:         39
+
+NpcBot.MaxBots = 39,39,39,39,39,39,39,39,39
+
+#
+#    NpcBot.MaxBotsPerClass
+#        Description: Maximum bots of each class allowed for players.
+#        Default:     0 - no limit
+
+NpcBot.MaxBotsPerClass = 0
+
+#
+#    NpcBot.MaxBotsPerAccount
+#        Description: Maximum total number of bots players can hire per account.
+#        Default:     0 - no limit
+#                     9 - up to 9 bots total per account
+
+NpcBot.MaxBotsPerAccount = 0
+
+#
+#    NpcBot.Botgiver.FilterRaces
+#        Description: Make botgiver only offer bots of player faction (normal classes).
+#        Default:     0 - disable
+#        NikoCraft:   1 - Lagretta only offers your faction's races
+
+NpcBot.Botgiver.FilterRaces = 1
+
+#
+#    NpcBot.SharedOwnership.Options
+#        Description: Bitmask describing enabled shared ownership options.
+#        Note:        WARNING! SHARED BOT OWNERSHIP ENABLES EXPLOITS! USE ON YOUR OWN RISK!
+#        Note2:       Term 'share' below refers to a player whom ownership is being shared with
+#        Values:
+#                     0 - Disable completely (default)
+#                     1 - Enable (allows bot owner to share their bots)
+#                     2 - Shared equipment management (including soulbound items)
+#                     4 - Shared ownership extension (allow shares to share the bot further)
+#                     8 - Shared ownership removal (allows shares to remove other shares)
+#        Notes:
+#                     Initially only bot owner can add new shares
+#                     Shares cannot remove bot owner from shared owneship list (or add to it)
+#                     Shares cannot dismiss the bot. If bot ownership expires due to bot expiry
+#                       timer equipment is always returned to the original owner. If share's bot
+#                       ownership expires due to rent cost the bot becomes unbound instead.
+#                     Bots will accept any player from total ownership list as current master,
+#                       whoever is logged in currently and will not switch until they log out,
+#                       original owner takes priority but only if bot has no master currently.
+
+NpcBot.SharedOwnership.Options = 0
+
+#
+#    NpcBot.SharedOwnership.MaxOwners
+#        Description: Maximum number of players a bot can be shared with (NOT counting the owner)
+#        Note:        WARNING! SHARED BOT OWNERSHIP ENABLES EXPLOITS! USE ON YOUR OWN RISK!
+#        Default:     0
+#        Max:         39
+
+NpcBot.SharedOwnership.MaxOwners = 0
+
+#
+#    NpcBot.BaseFollowDistance
+#        Description: Default bot follow distance.
+#        Note:        This parameter determines bots' formation size, distance at which bots
+#                     will chase and attack enemies.
+#        Note2:       This parameter is set for each player at login.
+#        Default:     30
+
+NpcBot.BaseFollowDistance = 30
+
+#
+#    NpcBot.XpReduction.Enable
+#    NpcBot.XpReduction.GroupOnly
+#    NpcBot.XpReduction.Extra.Amount
+#    NpcBot.XpReduction.Extra.StartingNumber
+#        Description: Enable Blizzlike XP penalty for using bots counting
+#                     either all participating bots or in <GroupOnly>.
+#                     Additional XP reduction <Amount> applies on top of that,
+#                     starting with <StartingNumber>'th bot
+#        Example:     Group of 4, 3 bots, reduction is 20, start is 2:
+#                     (100% - ((3-(2-1))*20)) * 1.3 / 4 = 19.5% exp gained
+#        Note:        Maximum extra xp reduction factor is 90%.
+#        Default:     0 - (NpcBot.XpReduction.Enable)
+#                     0 - (NpcBot.XpReduction.GroupOnly)
+#                     0 - (NpcBot.XpReduction.Extra.Amount)
+#                     2 - (NpcBot.XpReduction.Extra.StartingNumber)
+
+NpcBot.XpReduction.Enable               = 0
+NpcBot.XpReduction.GroupOnly            = 0
+NpcBot.XpReduction.Extra.Amount         = 0
+NpcBot.XpReduction.Extra.StartingNumber = 2
+
+#
+#    NpcBot.HonorReduction.Enable
+#    NpcBot.HonorReduction.GroupOnly
+#        Description: Enable Blizzlike honor gain reduction when using bots counting
+#                     either all participating bots or in <GroupOnly>.
+#        Default:     0 - (NpcBot.HonorReduction.Enable)
+#                     0 - (NpcBot.HonorReduction.GroupOnly)
+
+NpcBot.HonorReduction.Enable    = 0
+NpcBot.HonorReduction.GroupOnly = 0
+
+#
+#    NpcBot.MoneyShare.Enable
+#    NpcBot.MoneyShare.GroupOnly
+#        Description: Share money loot with bots, effectively reducing money amount players receive.
+#        Example:     Group of 5, 3 bots, looting 100 copper, players receive 20 copper each.
+#        Default:     0 - (NpcBot.MoneyShare.Enable)
+#                     0 - (NpcBot.MoneyShare.GroupOnly)
+
+NpcBot.MoneyShare.Enable    = 0
+NpcBot.MoneyShare.GroupOnly = 0
+
+#
+#    NpcBot.MountLevel.60
+#    NpcBot.MountLevel.100
+#        Description: Minimum level for bots to be able to use ground mounts
+#        Default:     20 - (NpcBot.MountLevel.60)
+#                     40 - (NpcBot.MountLevel.100)
+
+NpcBot.MountLevel.60  = 20
+NpcBot.MountLevel.100 = 40
+
+#
+#    NpcBot.HealTargetIconMask
+#    NpcBot.TankTargetIconMask
+#    NpcBot.OffTankTargetIconMask
+#    NpcBot.DPSTargetIconMask
+#    NpcBot.RangedDPSTargetIconMask
+#    NpcBot.NoDPSTargetIconMask
+#        Description: Icon number bitmask which bots use to search for primary attack
+#                     target, (off-)tanking target, target to heal and protect (out of party),
+#                     or target to try to not damage.
+#        Note:        Many creatures cannot accept heal.
+#        Note2:       While icon is active NPCBot ddealers/tanks will ignore any other targets
+#                     and will not break from combat to follow you.
+#        Note3:       If you set multiple targets only one target at a time will be used.
+#        Example:     To check Star, Triangle and Square we need 1 + 8 + 32 = 41.
+#        Default:     0 (Disable)
+#                     1 - Star
+#                     2 - Circle
+#                     4 - Diamond
+#                     8 - Triangle
+#                     16 - Moon
+#                     32 - Square
+#                     64 - Cross
+#                     128 - Skull
+
+NpcBot.HealTargetIconMask = 0
+NpcBot.TankTargetIconMask = 0
+NpcBot.OffTankTargetIconMask = 0
+NpcBot.DPSTargetIconMask = 0
+NpcBot.RangedDPSTargetIconMask = 0
+NpcBot.NoDPSTargetIconMask = 0
+
+#
+#    NpcBot.Mult.Damage.Physical
+#    NpcBot.Mult.Damage.Spell
+#    NpcBot.Mult.Healing
+#    NpcBot.Mult.HP
+#        Description: Multipliers for bots' damage, healing, etc. Allows to balance bots vs players.
+#                     Only affects normal spawned bots and generated wandering bot in BGs.
+#        Default:     1.0
+#        Minimum:     0.1
+#        Maximum:    10.0
+
+NpcBot.Mult.Damage.Physical = 1.0
+NpcBot.Mult.Damage.Spell    = 1.0
+NpcBot.Mult.Healing         = 1.0
+NpcBot.Mult.HP              = 1.0
+
+#
+#    NpcBot.Mult.Wanderer.Damage
+#    NpcBot.Mult.Wanderer.Healing
+#    NpcBot.Mult.Wanderer.HP
+#    NpcBot.Mult.Wanderer.Speed
+#        Description: Multipliers for wandering bots' damage, healing, hp and speed.
+#                     Only affects wandering bots in open world.
+#        Default:     1.0
+#        Minimum:     0.1
+#        Maximum:    10.0
+
+NpcBot.Mult.Wanderer.Damage  = 1.0
+NpcBot.Mult.Wanderer.Healing = 1.0
+NpcBot.Mult.Wanderer.HP      = 1.0
+NpcBot.Mult.Wanderer.Speed   = 1.0
+
+#
+#    NpcBot.Mult.Damage.<Class>
+#        Description: Multipliers for bots' damage by class. Allows to balance dps between bot classes.
+#        Default:     1.0
+#        Minimum:     0.1
+#        Maximum:    10.0
+
+NpcBot.Mult.Damage.Warrior           = 1.0
+NpcBot.Mult.Damage.Paladin           = 1.0
+NpcBot.Mult.Damage.Hunter            = 1.0
+NpcBot.Mult.Damage.Rogue             = 1.0
+NpcBot.Mult.Damage.Priest            = 1.0
+NpcBot.Mult.Damage.DeathKnight       = 1.0
+NpcBot.Mult.Damage.Shaman            = 1.0
+NpcBot.Mult.Damage.Mage              = 1.0
+NpcBot.Mult.Damage.Warlock           = 1.0
+NpcBot.Mult.Damage.Druid             = 1.0
+NpcBot.Mult.Damage.Blademaster       = 1.0
+NpcBot.Mult.Damage.ObsidianDestroyer = 1.0
+NpcBot.Mult.Damage.Archmage          = 1.0
+NpcBot.Mult.Damage.Dreadlord         = 1.0
+NpcBot.Mult.Damage.SpellBreaker      = 1.0
+NpcBot.Mult.Damage.DarkRanger        = 1.0
+NpcBot.Mult.Damage.Necromancer       = 1.0
+NpcBot.Mult.Damage.SeaWitch          = 1.0
+NpcBot.Mult.Damage.CryptLord         = 1.0
+
+#
+#    NpcBot.Mult.Damage.Levels
+#    NpcBot.Mult.Healing.Levels
+#    NpcBot.Mult.HP.Levels
+#    NpcBot.Mult.MP.Levels
+#        Description: Multipliers for bots' damage/healing/hp/mp by level: 0-9,10-19,...,70-79,80+
+#                     At least 9 values required each.
+#        Default:     1.0
+#        Minimum:     0.1
+#        Maximum:    10.0
+
+NpcBot.Mult.Damage.Levels  = 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+NpcBot.Mult.Healing.Levels = 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+NpcBot.Mult.HP.Levels      = 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+NpcBot.Mult.MP.Levels      = 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+
+#
+#    NpcBot.Enable.Dungeon
+#    NpcBot.Enable.Raid
+#    NpcBot.Enable.BG
+#    NpcBot.Enable.Arena
+#    NpcBot.Enable.DungeonFinder
+#        Description: Allow bots to enter PvE/PvP areas and Dungeon Finder query.
+#        Default:     1 - (NpcBot.Enable.Dungeon)
+#                     0 - (NpcBot.Enable.Raid)
+#                     0 - (NpcBot.Enable.BG)
+#                     0 - (NpcBot.Enable.Arena)
+#                     1 - (NpcBot.Enable.DungeonFinder)
+
+NpcBot.Enable.Dungeon       = 1
+#        NikoCraft:   1 - bring your bots into raids
+NpcBot.Enable.Raid = 1
+#        NikoCraft:   1 - your hired bots can join you in battlegrounds
+NpcBot.Enable.BG = 1
+#        NikoCraft:   1 - your hired bots can join you in arenas
+NpcBot.Enable.Arena = 1
+NpcBot.Enable.DungeonFinder = 1
+
+#
+#    NpcBot.DisableInstances
+#        Description: When NpcBot.Enable.Dungeon or/and NpcBot.Enable.Raid options are set to 1
+#                     excludes certain instance map ids, preventing bots from entering those maps
+#        Default:     "" - (None)
+#                     "509,531" - (Disable AQ20 and AQ40)
+
+NpcBot.DisableInstances = ""
+
+#
+#    NpcBot.Limit.Dungeon
+#    NpcBot.Limit.Raid
+#        Description: Enable/Disable instance players limitation rules for bots.
+#        Default:     1 - (NpcBot.Limit.Dungeon)
+#                     1 - (NpcBot.Limit.Raid)
+
+NpcBot.Limit.Dungeon = 1
+NpcBot.Limit.Raid    = 1
+
+#
+#    NpcBot.HideSpawns
+#        Description: Prevent inactive bots from entering world
+#        Note:        Botgiver npc will become the only way to hire bots
+#        Note2:       Only GM's presense will reveal bot's spawn location (temporarily)
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, keep all spawned bots in world)
+
+NpcBot.HideSpawns = 1
+
+#
+#    NpcBot.HideSpawns.FromGMs
+#        Description: (NikoCraft) With NpcBot.HideSpawns enabled, also keep unhired bots out of the
+#                     world when a GM is nearby. Unhired bots then only exist in the botgiver's list
+#                     and appear next to a player once hired.
+#        Default:     0 - (Disabled, GMs within 15 yards can see and manage unhired bots)
+#                     1 - (Enabled)
+#        NikoCraft:   1 - unhired bots stay out of the world even near GMs (NikoCraft, default 0)
+
+NpcBot.HideSpawns.FromGMs = 1
+
+#
+#    NpcBot.Cost.Hire
+#    NpcBot.Cost.Rent
+#        Description: Bot recruitment cost (in copper). Hire cost is the amount player has to pay
+#                     to recruit a bot. Rent cost is the amount player has to pay per 1 hour
+#                     to keep a bot with them, bot is automatically removed if player doesn't have
+#                     enough money to pay the rent cost.
+#        Note1:       Hire cost is for level 80 characters, for lower levels cost is reduced greatly
+#        Note2:       Rent is collected every 10 minutes so at least 6 copper per hour is taken
+#        Default:     1000000 - (NpcBot.Cost.Hire, 100 gold)
+#                     0       - (NpcBot.Cost.Rent)
+#        NikoCraft:   100000 - 10 gold at level 80, less when lower (default 100 gold)
+
+NpcBot.Cost.Hire = 100000
+NpcBot.Cost.Rent = 0
+
+#
+#    NpcBot.UpdateDelay.Base
+#        Description: Base delay between bot AI update cycles (in milliseconds).
+#        Note:        This parameter allows you to increase reaction time and slow down bots
+#                     in general. This may be useful if you want to balance bots in PvP.
+#        Note2:       This value is added on top of existing semi-randomized delay.
+#        Default:     0 (No additional delay)
+
+NpcBot.UpdateDelay.Base = 0
+
+#
+#    NpcBot.EngageDelay.DPS
+#    NpcBot.EngageDelay.Heal
+#        Description: Delay for first healing / non-tank damage after target was engaged
+#                     by tank (in milliseconds).
+#        Note:        This does not affect only bosses - all combat except PvP will be affected.
+#        Note2:       This value affects all owned bots and is set for every player at login.
+#        Default:     0 - (No delay)
+#                     1000 - (1 second)
+
+NpcBot.EngageDelay.DPS  = 0
+NpcBot.EngageDelay.Heal = 0
+
+#
+#    NpcBot.PvP
+#        Description: Allow bots to attack player-controlled units (players, pets, bots, etc.).
+#        Note:        This rule only applies to player-controlled bots.
+#        Default:     1
+
+NpcBot.PvP = 1
+
+#
+#    NpcBot.Movements.InterruptFood
+#        Description: Remove food and drink auras when starting to move.
+#        Note:        Bots don't use food or drink if not standing still.
+#        Default:     0 - (Do not interrupt)
+#                     1 - (Interrupt food and drink)
+
+NpcBot.Movements.InterruptFood = 0
+
+#
+#    NpcBot.EquipmentDisplay.Enable
+#        Description: Enable displaying equipment changes other than weapons on bot models.
+#        Note:        Client limits equipment updates to
+#                     1) relog
+#                     2) taking a taxi flight
+#                     3) teleporting between maps
+#                     4) not seeing this bot for 3 minutes
+#                     5) bot changing displayId (polymorph, shapeshift, etc.)
+#        Note2:       If client registers (5) of a single bot 3+ times
+#                     said client may crash at exiting game (Error #132) unless (4) happens.
+#        Note3:       Changing this setting requires server restart.
+#        Note4:       Bots having no equipment will not appear naked.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.EquipmentDisplay.Enable = 1
+
+#
+#    NpcBot.EquipmentDisplay.ShowCloak
+#    NpcBot.EquipmentDisplay.ShowHelm
+#        Description: Equipment display rules.
+#        Default:     1 - (NpcBot.EquipmentDisplay.ShowCloak)
+#                     1 - (NpcBot.EquipmentDisplay.ShowHelm)
+
+NpcBot.EquipmentDisplay.ShowCloak = 1
+NpcBot.EquipmentDisplay.ShowHelm  = 1
+
+#
+#    NpcBot.Transmog.Enable
+#        Description: Enable transmogrification of bots' equipment.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+#        NikoCraft:   1 - transmogrify bots' gear
+
+NpcBot.Transmog.Enable = 1
+
+#
+#    NpcBot.Transmog.MixArmorClasses
+#    NpcBot.Transmog.MixWeaponClasses
+#    NpcBot.Transmog.MixWeaponInventoryTypes
+#    NpcBot.Transmog.UseEquipmentSlots
+#        Description: Enable different armor/weapon types to be transmogrified from one to another
+#                     (i.e. plate to leather, axe to mace, dagger to polearm).
+#                     'NpcBot.Transmog.UseEquipmentSlots' makes transmog affect equipment slots
+#                     instead of item IDs and forces all other options.
+#        Default:     0 - (NpcBot.Transmog.MixArmorClasses)
+#                     0 - (NpcBot.Transmog.MixWeaponClasses)
+#                     0 - (NpcBot.Transmog.MixWeaponInventoryTypes)
+#                     0 - (NpcBot.Transmog.UseEquipmentSlots)
+
+NpcBot.Transmog.MixArmorClasses = 0
+NpcBot.Transmog.MixWeaponClasses = 0
+NpcBot.Transmog.MixWeaponInventoryTypes = 0
+NpcBot.Transmog.UseEquipmentSlots = 0
+
+#
+#    NpcBot.Gossip.ShowEquipmentListItems
+#        Description: Send whisper message with clickable items list in equipment gossip menu.
+#        Default:     0 - (Disable)
+#                     1 - (Enable)
+#        NikoCraft:   1 - clickable item list in a bot's gear menu
+
+NpcBot.Gossip.ShowEquipmentListItems = 1
+
+#
+#    NpcBot.GearBank.Enable
+#        Description: Enable extra bot gear storage, accessed through gossip menu (per player).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.GearBank.Enable = 1
+
+#
+#    NpcBot.GearBank.Capacity
+#        Description: Maximum number of items player can keep in bot gear storage.
+#        Note:        This parameter only affects player's ability to *deposit* items.
+#        Default:     40 - (Maximum 40 items)
+#                     0  - (Unlimited capacity)
+
+NpcBot.GearBank.Capacity = 40
+
+#
+#    NpcBot.GearBank.EquipmentSets
+#        Description: Enable players to create bot equipment sets from items currently equipped
+#                     on a bot, allowing to quickly swap bot equipment using gear bank as storage.
+#        Default:     0  - (Disabled)
+#                     10 - (Enabled, allow to keep up to 10 equipment sets per player)
+#                     30 - (Absolute maximum to fit on a single page, this is a hard limit)
+#        NikoCraft:   10 - up to 10 saved bot gear sets (default 0 = off)
+
+NpcBot.GearBank.EquipmentSets = 10
+
+#
+#    NpcBot.Classes.<Class>.Enable
+#        Description: Allow players to hire bots of certain classes.
+#        Note:        Some non-standard class abilities may be unbalanced or game breaking.
+#        Default:     1 - (NpcBot.Classes.Warrior.Enable)
+#                     1 - (NpcBot.Classes.Paladin.Enable)
+#                     1 - (NpcBot.Classes.Hunter.Enable)
+#                     1 - (NpcBot.Classes.Rogue.Enable)
+#                     1 - (NpcBot.Classes.Priest.Enable)
+#                     1 - (NpcBot.Classes.DeathKnight.Enable)
+#                     1 - (NpcBot.Classes.Shaman.Enable)
+#                     1 - (NpcBot.Classes.Mage.Enable)
+#                     1 - (NpcBot.Classes.Warlock.Enable)
+#                     1 - (NpcBot.Classes.Druid.Enable)
+#                     1 - (NpcBot.Classes.Blademaster.Enable)
+#                     1 - (NpcBot.Classes.ObsidianDestroyer.Enable)
+#                     1 - (NpcBot.Classes.Archmage.Enable)
+#                     1 - (NpcBot.Classes.Dreadlord.Enable)
+#                     1 - (NpcBot.Classes.SpellBreaker.Enable)
+#                     1 - (NpcBot.Classes.DarkRanger.Enable)
+#                     1 - (NpcBot.Classes.Necromancer.Enable)
+#                     1 - (NpcBot.Classes.SeaWitch.Enable)
+#                     1 - (NpcBot.Classes.CryptLord.Enable)
+
+NpcBot.Classes.Warrior.Enable           = 1
+NpcBot.Classes.Paladin.Enable           = 1
+NpcBot.Classes.Hunter.Enable            = 1
+NpcBot.Classes.Rogue.Enable             = 1
+NpcBot.Classes.Priest.Enable            = 1
+NpcBot.Classes.DeathKnight.Enable       = 1
+NpcBot.Classes.Shaman.Enable            = 1
+NpcBot.Classes.Mage.Enable              = 1
+NpcBot.Classes.Warlock.Enable           = 1
+NpcBot.Classes.Druid.Enable             = 1
+NpcBot.Classes.Blademaster.Enable       = 1
+NpcBot.Classes.ObsidianDestroyer.Enable = 1
+NpcBot.Classes.Archmage.Enable          = 1
+NpcBot.Classes.Dreadlord.Enable         = 1
+NpcBot.Classes.SpellBreaker.Enable      = 1
+NpcBot.Classes.DarkRanger.Enable        = 1
+NpcBot.Classes.Necromancer.Enable       = 1
+NpcBot.Classes.SeaWitch.Enable          = 1
+NpcBot.Classes.CryptLord.Enable         = 1
+
+#
+#    NpcBot.Stats.Limits.Enable
+#        Description: Enable or disable stats limits for bots.
+#        Default:     0 - Disabled
+
+NpcBot.Stats.Limits.Enable = 0
+
+#
+#    NpcBot.Stats.Limits.<Stat>
+#        Description: Set dodge, parry, block and crit chance percentage limit for bots.
+#        Note:        Some bot classes may ignore some of these values.
+#        Note2:       Auras can still increase these stats above limit.
+#        Default:     95.0 (95%)
+
+NpcBot.Stats.Limits.Dodge = 95.0
+NpcBot.Stats.Limits.Parry = 95.0
+NpcBot.Stats.Limits.Block = 95.0
+NpcBot.Stats.Limits.Crit  = 95.0
+
+#
+#    NpcBot.InfoPacketsLimit
+#        Description: This is a workaround for known issue #5.
+#                     If more than 100 bots are spawned in a single spot players trying
+#                     to approach them will be kicked by AntiDOS protection due to
+#                     'flooding' CMSG_GET_MIRRORIMAGE_DATA packets. This setting
+#                     overrides packets limit per tick for that request type.
+#        Note:        If you care about your server stability at all, use this only as a
+#                     temporary solution and spread your bots spawn points properly.
+#        Default:     -1  - (use default limit set by TC devs)
+#                     500 - (500 bots in one spot won't get you kicked)
+
+NpcBot.InfoPacketsLimit = -1
+
+#
+#    NpcBot.OwnershipExpireTime
+#        Description: Time (in seconds) before bot ownership is automatically cancelled.
+#        Note:        NPCBot ownership may only expire after player goes offline.
+#        Note2:       All items will be mailed back to player as usual.
+#        Default:     0 - (Disabled)
+#                     604800 - (7 Days)
+
+NpcBot.OwnershipExpireTime = 0
+
+#
+#    NpcBot.OwnershipExpireMode
+#        Description: Ownership expiration mode. Determines when the timer starts.
+#        Default:     0 - (Player goes offline, timer resets if player logs back in)
+#                     1 - (Player hires the bot, timer never resets)
+
+NpcBot.OwnershipExpireMode = 0
+
+#
+#    NpcBot.EnrageOnDismiss
+#        Description: Enable Berserk buff when bot is dismissed and related hostile reaction.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+#        NikoCraft:   0 - dismissed bots leave peacefully (default 1)
+
+NpcBot.EnrageOnDismiss = 0
+
+#
+#    NpcBot.DungeonBots.Enable
+#        Description: Allow autogenerating bots for non-full LFG groups entering non-raid dungeons
+#        Default:     0 - (NpcBot.DungeonBots.Enable)
+#        NikoCraft:   1 - bots fill your Dungeon Finder group when you queue alone
+
+NpcBot.DungeonBots.Enable = 1
+
+#
+#    NpcBot.DungeonBots.MaxItemLevel.Ratio
+#        Description: Maximum item ilevel to generate for dungeon bots per level bracket compared
+#                     to dungeon max item level.
+#        Note:        If item generation attempt fails becuse of item ilevel restriction
+#                     the item will be generated again with this restriction ignored
+#        Example:     0,0,0,0,0,0,0,0,90 makes dungeon bots for Halls of Reflection only generate
+#                     items of ilevel 198N/209H or less instead of default max 219/232
+#        Default:     0,0,0,0,0,0,0,0,0
+
+NpcBot.DungeonBots.MaxItemLevel.Ratio = 0,0,0,0,0,0,0,0,0
+
+#
+#    NpcBot.WanderingBots.Continents.Count
+#        Description: Desired number of free wandering bots to generate. Wandering bots roam
+#                     around the map looking for trouble. Names and visuals are cloned from
+#                     existing non-spawned bots. Wandering bots aren't saved in DB.
+#        Note:        Wandering bots keep grids loaded, increasing CPU and memory usage.
+#        Note2:       You must have at least this number of non-spawned bots in creature_template.
+#        Default:     0 - (Disabled)
+#        NikoCraft:   100 - roaming bots on the four continents (default 0)
+
+NpcBot.WanderingBots.Continents.Count = 100
+
+#
+#    NpcBot.WanderingBots.Continents.Levels
+#        Description: Percentage of wandering bots to spawn per level bracket:
+#                     0-9, 10-19, 20,29, ... , 70-79, 80+.
+#        Note:        Total percentage must be exactly 100.
+#        Note2:       Classes with minimum level requirement may ignore this parameter.
+#        Default:     25,15,15,10,5,10,20,0,0
+
+NpcBot.WanderingBots.Continents.Levels = 25,15,15,10,5,10,20,0,0
+
+#
+#    NpcBot.WanderingBots.Continents.Maps
+#        Description: Continent map IDs where wandering bots are allowed to spawn.
+#        Note:        Wandering bots will never outlevel the map they are in.
+#        Default:     0,1,530,571 - (Eastern Kingdoms, Kalimdor, Outland, Northrend)
+
+NpcBot.WanderingBots.Continents.Maps = 0,1,530,571
+
+#
+#    NpcBot.WanderingBots.Continents.XPGain
+#        Description: XP gained by wandering bots mutiplier. Directly affects bot leveling rate.
+#        Default:     1.0 - (100% XP gained)
+#                     0.1 - (10% XP gained)
+#        Minimum:     0.0
+#        Maximum:   100.0
+
+NpcBot.WanderingBots.Continents.XPGain = 1.0
+
+#
+#    NpcBot.WanderingBots.KillReward.Money
+#    NpcBot.WanderingBots.KillReward.ItemCount
+#    NpcBot.WanderingBots.KillReward.ItemQuality
+#        Description: Wandering bot kill loot reward. World maps only.
+#                     Money: Amount of money (in copper) to drop at level 80,
+#                       before level and kill count vs death count normalization.
+#                     ItemCount: Maximum number of items to drop, item ids are taken from
+#                       bot equipment. Range: 0..18.
+#                     ItemQuality: Maximum quality of dropped items. Most bots are equipped
+#                       with 2/3/4 (uncommon/rare/epic) Range: 0..7.
+#        Default:     0 - (NpcBot.WanderingBots.KillReward.Money)
+#                     0 - (NpcBot.WanderingBots.KillReward.ItemCount)
+#                     0 - (NpcBot.WanderingBots.KillReward.ItemQuality)
+
+NpcBot.WanderingBots.KillReward.Money       = 0
+NpcBot.WanderingBots.KillReward.ItemCount   = 0
+NpcBot.WanderingBots.KillReward.ItemQuality = 0
+
+#
+#    NpcBot.WanderingBots.FreeLoot.Skinning
+#        Description: Let wandering bot kills benefit surrounding players.
+#                     Skinning - preserve skinnable flag
+#        Default:     0 - (NpcBot.WanderingBots.FreeLoot.Skinning)
+#        NikoCraft:   1 - roaming bots' kills stay skinnable for you
+
+NpcBot.WanderingBots.FreeLoot.Skinning = 1
+
+#
+#    NpcBot.WanderingBots.MaxItemLevel.Levels
+#        Description: Maximum item ilevel to generate for wandering bots per level bracket:
+#                     0-9, 10-19, 20,29, ... , 70-79, 80+.
+#        Note:        If item generation attempt fails becuse of item ilevel restriction
+#                     the item will be generated again with this restriction ignored
+#        Example:     0,0,0,0,0,0,0,0,200 makes level 80+ wandering bots only generate
+#                     items of ilevel 200 or less
+#        Default:     0,0,0,0,0,0,0,0,0
+
+NpcBot.WanderingBots.MaxItemLevel.Levels = 0,0,0,0,0,0,0,0,0
+
+#
+#    NpcBot.WanderingBots.BG.Enable
+#        Description: Allow wandering bots generation for Battlegrounds.
+#        Note:        Bots are temporarily borrowed from non-spawned bots pool.
+#        Default:     0 - (Disabled)
+#                     1 - (Enable)
+#        NikoCraft:   1 - generate bots to fill BG queues (WSG, AB, AV, EotS)
+
+NpcBot.WanderingBots.BG.Enable = 1
+
+#
+#    NpcBot.WanderingBots.BG.CapLevel
+#        Description: Enforce BG bot maximum level limit set by Expansion and MaxPlayerLevel
+#                     config paramter values.
+#        Default:     0 - (Disabled)
+#                     1 - (Enable)
+
+NpcBot.WanderingBots.BG.CapLevel = 0
+
+#
+#    NpcBot.WanderingBots.BG.CapLevelByFirstPlayer
+#        Description: Prevent setting BG bot level higher than player triggering its generation
+#        Default:     0 - (Disabled)
+#                     1 - (Enable)
+#        NikoCraft:   1 - BG bots never outlevel you in your bracket
+
+NpcBot.WanderingBots.BG.CapLevelByFirstPlayer = 1
+
+#
+#    NpcBot.WanderingBots.BG.TargetTeamPlayersCount.<BGTYPE>
+#        Description: Target BG players count per team to aim for when generating BG bots.
+#        Note:        These values can't go beyond BG minimum / maximum players per team bounds.
+#        Default:     30 - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.AV)
+#                     8  - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.WS)
+#                     12 - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.AB)
+#                     12 - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.EY)
+#                     15 - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.SA) (NikoCraft: supported, nikocraft_siege_bg.cpp)
+#                     30 - (NpcBot.WanderingBots.BG.TargetTeamPlayersCount.IC) (NikoCraft: supported, nikocraft_siege_bg.cpp)
+
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.AV = 30
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.WS = 8
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.AB = 12
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.EY = 12
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.SA = 15
+NpcBot.WanderingBots.BG.TargetTeamPlayersCount.IC = 30
+
+#
+#    NpcBot.WanderingBots.Classes.<Class>.Enable
+#        Description: Allow players to hire bots of certain classes.
+#        Note:        Some non-standard class abilities may be unbalanced or game breaking.
+#        Default:     1 - (NpcBot.Classes.Warrior.Enable)
+#                     1 - (NpcBot.Classes.Paladin.Enable)
+#                     1 - (NpcBot.Classes.Hunter.Enable)
+#                     1 - (NpcBot.Classes.Rogue.Enable)
+#                     1 - (NpcBot.Classes.Priest.Enable)
+#                     1 - (NpcBot.Classes.DeathKnight.Enable)
+#                     1 - (NpcBot.Classes.Shaman.Enable)
+#                     1 - (NpcBot.Classes.Mage.Enable)
+#                     1 - (NpcBot.Classes.Warlock.Enable)
+#                     1 - (NpcBot.Classes.Druid.Enable)
+#                     1 - (NpcBot.Classes.Blademaster.Enable)
+#                     1 - (NpcBot.Classes.ObsidianDestroyer.Enable)
+#                     1 - (NpcBot.Classes.Archmage.Enable)
+#                     1 - (NpcBot.Classes.Dreadlord.Enable)
+#                     1 - (NpcBot.Classes.SpellBreaker.Enable)
+#                     1 - (NpcBot.Classes.DarkRanger.Enable)
+#                     1 - (NpcBot.Classes.Necromancer.Enable)
+#                     1 - (NpcBot.Classes.SeaWitch.Enable)
+#                     1 - (NpcBot.Classes.CryptLord.Enable)
+
+NpcBot.WanderingBots.Classes.Warrior.Enable           = 1
+NpcBot.WanderingBots.Classes.Paladin.Enable           = 1
+NpcBot.WanderingBots.Classes.Hunter.Enable            = 1
+NpcBot.WanderingBots.Classes.Rogue.Enable             = 1
+NpcBot.WanderingBots.Classes.Priest.Enable            = 1
+NpcBot.WanderingBots.Classes.DeathKnight.Enable       = 1
+NpcBot.WanderingBots.Classes.Shaman.Enable            = 1
+NpcBot.WanderingBots.Classes.Mage.Enable              = 1
+NpcBot.WanderingBots.Classes.Warlock.Enable           = 1
+NpcBot.WanderingBots.Classes.Druid.Enable             = 1
+NpcBot.WanderingBots.Classes.Blademaster.Enable       = 1
+NpcBot.WanderingBots.Classes.ObsidianDestroyer.Enable = 1
+NpcBot.WanderingBots.Classes.Archmage.Enable          = 1
+NpcBot.WanderingBots.Classes.Dreadlord.Enable         = 1
+NpcBot.WanderingBots.Classes.SpellBreaker.Enable      = 1
+NpcBot.WanderingBots.Classes.DarkRanger.Enable        = 1
+NpcBot.WanderingBots.Classes.Necromancer.Enable       = 1
+NpcBot.WanderingBots.Classes.SeaWitch.Enable          = 1
+NpcBot.WanderingBots.Classes.CryptLord.Enable         = 1
+
+#
+#    NpcBot.WanderingBots.SkipTarget.Questgiver
+#    NpcBot.WanderingBots.SkipTarget.Flightmaster
+#        Description: Make wandering bots skip certain npc types when selecting attack target.
+#        Note:        This option does not apply to npcs engaging the bot on their own accord.
+#        Default:     0 - (NpcBot.WanderingBots.SkipTarget.Questgiver)
+#                     0 - (NpcBot.WanderingBots.SkipTarget.Flightmaster)
+#        NikoCraft:   1 - roaming bots don't attack quest givers
+
+NpcBot.WanderingBots.SkipTarget.Questgiver = 1
+#        NikoCraft:   1 - ...or flight masters
+NpcBot.WanderingBots.SkipTarget.Flightmaster = 1
+
+#
+#    NpcBot.HK.Enable
+#        Description: Count NPCBot kill at honor kill.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.HK.Enable = 1
+
+#
+#    NpcBot.HK.Message.Enable
+#        Description: Show 'HK: <rank>' message for NPCBot honor kills.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+NpcBot.HK.Message.Enable = 0
+
+#
+#    NpcBot.HK.Achievements.Enable
+#        Description: Count NPCBot honor kills towards PvP achievements.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+#        NikoCraft:   1 - bot kills count toward PvP achievements
+
+NpcBot.HK.Achievements.Enable = 1
+
+#
+#    NpcBot.HK.Rate.Honor
+#        Description: Honor gained multiplier for NPCBot honor kills.
+#        Default:     1.0
+#        Minimum:     0.1
+#        Maximum:    10.0
+
+NpcBot.HK.Rate.Honor = 1.0
+
+#
+#    NpcBot.Premade.Enable
+#        Description: Enable joining BG as premade group while having NPCBots in group.
+#        Note:        Queued premade groups do not trigger BG bots generation.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+NpcBot.Premade.Enable = 0
+
+#
+###################################################################################################
+
+###################################################################################################
+# NIKOCRAFT ADDITIONS
+#
+#    NpcBot.NikoCraft.Callouts.Enable
+#        Description: Bots on your battleground team call out what they see, in party-colored chat:
+#                     enemies attacking an objective ("Incoming 3 at Lumber Mill!") and the enemy
+#                     flag carrier's position. Battlegrounds only (not arenas).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Callouts.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Callouts.Cooldown
+#        Description: Seconds before the same objective (or the flag carrier) is called out again
+#                     by your team.
+#        Default:     30
+
+NpcBot.NikoCraft.Callouts.Cooldown = 30
+
+#
+#    NpcBot.NikoCraft.Names.Enable
+#        Description: Give roaming, battleground and Dungeon Finder bots a freshly generated,
+#                     race- and gender-appropriate name every time they are created (never repeated
+#                     within a session). Hireable bots keep their names.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, use the bot template names)
+
+NpcBot.NikoCraft.Names.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Guilds.Enable
+#        Description: Show fictional guild tags under bot names (faction guilds and cross-faction
+#                     player-style guilds) instead of "<Class Bot>". Hero classes show their class.
+#        Default:     1 - (Enabled)
+
+NpcBot.NikoCraft.Guilds.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Guilds.Chance
+#        Description: Percent of bots that are in a guild (the rest are guildless).
+#        Default:     65
+
+NpcBot.NikoCraft.Guilds.Chance = 65
+
+#
+#    NpcBot.NikoCraft.ArenaSkirmish.Enable
+#        Description: Generate bot teams for arena skirmishes (2v2, 3v3, 5v5, non-rated): your team
+#                     is filled up if you queue alone or short-handed, and a full enemy team is
+#                     generated. Requires NpcBot.WanderingBots.BG.Enable = 1. Rated arenas are
+#                     not affected (bots can't join those).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.ArenaSkirmish.Enable = 1
+
+#
+#    NpcBot.NikoCraft.ArenaAI.Enable
+#        Description: Arena tactics for every bot in an arena (yours, skirmish teammates and
+#                     opponents): one shared kill target per team (switches on immunities, own CC
+#                     and line of sight; assists real players' targets), crowd control on the enemy
+#                     healer / off-target with diminishing returns, PvP trinket used like a player.
+#                     Hired bots still attack your target when you have one.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, stock NPCBots behavior)
+
+NpcBot.NikoCraft.ArenaAI.Enable = 1
+
+#
+#    NpcBot.NikoCraft.ArenaAI.LineOfSight
+#        Description: Hurt casters, hunters and healers that are being shot at run behind cover
+#                     (pillars, tombs, crates) out of sight of the enemy casters, then return.
+#                     Requires NpcBot.NikoCraft.ArenaAI.Enable = 1.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.ArenaAI.LineOfSight = 1
+
+#
+#    NpcBot.NikoCraft.ArenaAI.Teamplay
+#        Description: Arena AI phase 2 for veteran and gladiator bots: big offensive cooldowns wait for a
+#                     burst window (enemy healer crowd-controlled or missing, kill target under 50%, or a
+#                     teammate just popped theirs - then everyone joins), big defensives are not stacked on
+#                     an already protected target, crowd control peels attackers off the healer / low
+#                     teammates, casters and healers kite melee, and bots on your team call focus
+#                     switches and bursts in party chat. Requires NpcBot.NikoCraft.ArenaAI.Enable = 1.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.ArenaAI.Teamplay = 1
+
+#
+#    NpcBot.NikoCraft.Skill.Enable
+#        Description: Skill tiers and human imperfection. Each bot plays like a casual, veteran or
+#                     gladiator player: reaction time, how often it uses optional abilities, how
+#                     quickly it interrupts, whether it notices AoE under it, ranged positioning,
+#                     arena discipline (kill target, CC, line of sight, PvP trinket) and AFK moments
+#                     for roaming bots. Stats and damage are never changed.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, every bot plays perfectly like stock NPCBots)
+
+NpcBot.NikoCraft.Skill.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Skill.Hired
+#        Description: Skill tier of your hired bots when skill progression is turned off
+#                     (NpcBot.NikoCraft.Skill.Progression.Enable = 0).
+#        Default:     3 - (Gladiator)
+#                     2 - (Veteran)
+#                     1 - (Casual)
+
+NpcBot.NikoCraft.Skill.Hired = 3
+
+#
+#    NpcBot.NikoCraft.Skill.Mix.World
+#    NpcBot.NikoCraft.Skill.Mix.PvP
+#    NpcBot.NikoCraft.Skill.Mix.Dungeon
+#        Description: How likely a generated bot is casual / veteran / gladiator, as three weights.
+#                     World = roaming bots, PvP = battleground and arena bots (both teams),
+#                     Dungeon = Dungeon Finder bots. "0 0 1" makes every bot a gladiator.
+#        Default:     "35 45 20" (World), "25 50 25" (PvP), "20 55 25" (Dungeon)
+
+NpcBot.NikoCraft.Skill.Mix.World = "35 45 20"
+NpcBot.NikoCraft.Skill.Mix.PvP = "25 50 25"
+NpcBot.NikoCraft.Skill.Mix.Dungeon = "20 55 25"
+
+#
+#    NpcBot.NikoCraft.Skill.Progression.Enable
+#        Description: Hired bots start casual and grow with you: Casual -> Seasoned -> Veteran ->
+#                     Elite -> Gladiator, smoothly in between. They earn experience while they're
+#                     with you (same map, within 100 yards): your XP (100 per level), kills
+#                     (1 normal, 3 elite, 30 boss, 5 player/bot; none for gray), quests (8),
+#                     battlegrounds (40 win / 15 loss) and arenas (30 / 10). Each bot keeps its
+#                     experience, also when dismissed and hired again. GM command: .botskill
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, hired bots use NpcBot.NikoCraft.Skill.Hired)
+
+NpcBot.NikoCraft.Skill.Progression.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Skill.Progression.Gladiator
+#        Description: Experience a hired bot needs for 100% (gladiator). Levelling 1-80 together
+#                     earns roughly 20000 with the default rates, so a bot hired at level 1 reaches
+#                     veteran around level 30 and gladiator around level 60-65.
+#        Default:     15000
+
+NpcBot.NikoCraft.Skill.Progression.Gladiator = 15000
+
+#
+#    NpcBot.NikoCraft.Skill.Progression.Rate
+#    NpcBot.NikoCraft.Skill.Progression.MaxLevelRate
+#        Description: Multiplier for all experience bots earn, and an extra multiplier while you
+#                     are at max level (no more XP to share, so bots hired at 80 still catch up -
+#                     roughly 15-20 dungeons from casual to gladiator).
+#        Default:     1.0 (Rate), 3.0 (MaxLevelRate)
+
+NpcBot.NikoCraft.Skill.Progression.Rate = 1.0
+NpcBot.NikoCraft.Skill.Progression.MaxLevelRate = 3.0
+
+#
+#    NpcBot.NikoCraft.Personality.Enable
+#        Description: Every bot has a lasting personality: talk (quiet / normal / chatty), courage
+#                     (cautious / steady / brave), mood (cheerful / easygoing / grumpy) and a quirk.
+#                     Talk, mood and quirk shape what bots say (Lua companion script). Courage changes
+#                     a little of how they fight: cautious bots drink potions earlier, keep more
+#                     distance and break line of sight sooner in arenas; brave bots push in.
+#                     This setting turns the courage effects on combat on or off.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Personality.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Bond.Enable
+#        Description: Hired bots remember their history with you (time together, kills, bosses,
+#                     levels, quests, deaths, battleground and arena wins) and grow a bond:
+#                     Acquaintance -> Companion -> Friend -> Close Friend -> Sworn Ally. Each bond
+#                     level makes the bot learn 5% faster (skill progression). Milestones are sent to
+#                     Lua (BotEvents.ON_MILESTONE) so companions can react to them.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Bond.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Roster.Enable
+#        Description: Persistent roaming bots. Instead of creating brand new roaming bots on every
+#                     start, the same "regulars" come back: same name, guild, look, race and class,
+#                     personality, skill, level, kill history and gear (re-rolled once it is 5+
+#                     levels out of date), near where they were heading. Saved every 5 minutes and
+#                     at shutdown. Battleground, arena and Dungeon Finder bots are not affected.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, brand new roaming bots every start like stock NPCBots)
+
+NpcBot.NikoCraft.Roster.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Roster.Turnover
+#        Description: Percentage of regulars that "quit" on each restart; newcomers take their places,
+#                     so the population slowly changes like a real server.
+#        Default:     5 - (0 = nobody ever leaves, 100 = everyone is new every start)
+
+NpcBot.NikoCraft.Roster.Turnover = 5
+
+#
+#    NpcBot.NikoCraft.Rivals.Enable
+#        Description: Regular roaming bots remember fights with you in the open world (kills either
+#                     way, including kills by your hired bots and pets). 1-2 encounters = Grudge,
+#                     3-7 = Rival, 8+ = Nemesis. Rivals go for you when they see you (brave bots for any
+#                     grudge, steady ones for rivals, cautious ones only for a nemesis), taunt you, gloat
+#                     or swear revenge (Lua: lua_scripts/nikocraft/rivals/). GM/player command: .rivals
+#                     Requires NpcBot.NikoCraft.Roster.Enable = 1.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Rivals.Enable = 1
+
+#
+#    NpcBot.NikoCraft.ArenaTeams.Enable
+#        Description: Persistent bot arena teams for skirmishes. Each bracket (2v2, 3v3, 5v5) has named
+#                     bot teams per faction with fixed members and a rating; your skirmish rating
+#                     (per character and bracket, starts at 1500) picks the opposite-faction team
+#                     closest to it, and both ratings change after the match. A team's rating sets its
+#                     skill (casual -> gladiator). Command: .ladder
+#                     Requires NpcBot.NikoCraft.ArenaSkirmish.Enable = 1.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, random skirmish opponents)
+
+NpcBot.NikoCraft.ArenaTeams.Enable = 1
+
+#
+#    NpcBot.NikoCraft.ArenaTeams.PerBracket
+#        Description: Bot teams per bracket and faction.
+#        Default:     8
+
+NpcBot.NikoCraft.ArenaTeams.PerBracket = 8
+
+#
+#    NpcBot.NikoCraft.ArenaTeams.SimulationMinutes
+#        Description: Every this many minutes bot teams play some matches against each other off-screen,
+#                     so the ladder keeps moving between your games. 0 = off.
+#        Default:     30
+
+NpcBot.NikoCraft.ArenaTeams.SimulationMinutes = 30
+
+#
+#    NpcBot.NikoCraft.ArenaSeason.Days
+#    NpcBot.NikoCraft.ArenaSeason.Titles
+#    NpcBot.NikoCraft.ArenaSeason.MinGames
+#        Description: Season length in days. At the end the standings are announced, ratings soft-reset
+#                     and the weakest bot teams disband. With Titles = 1 players earn arena titles for their
+#                     final ladder rank (1 Gladiator, 2-3 Duelist, 4-6 Rival, 7-10 Challenger) if they
+#                     played at least MinGames games that season in that bracket (given at next login
+#                     if offline). GM: .ladder endseason ends the season now.
+#        Default:     28, 1, 10
+
+NpcBot.NikoCraft.ArenaSeason.Days = 28
+NpcBot.NikoCraft.ArenaSeason.Titles = 1
+NpcBot.NikoCraft.ArenaSeason.MinGames = 10
+
+#
+#    NpcBot.NikoCraft.BGRoles.Enable
+#        Description: Battleground roles and adaptive strategy for generated battleground bots.
+#                     Warsong Gulch: runners take the enemy flag, defenders guard the flag room and chase
+#                     their carrier, escorts stay with our carrier, hunters chase theirs; the split
+#                     shifts when a team is ahead or behind. Arathi Basin / Eye of the Storm: owned bases
+#                     get defenders (hold / balanced / all-in by bases owned) and the closest teammates
+#                     go help a base that is being attacked. Alterac Valley is unchanged. Command: .bgroles
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, stock NPCBots battleground logic)
+
+NpcBot.NikoCraft.BGRoles.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Duels.Enable
+#        Description: Duels with and between bots. Regulars of the same faction duel each other near
+#                     you, sometimes challenge you (/bow at them or .duel accept), and .duel challenges
+#                     the bot you target (a roaming bot of your faction or one of your own bots); they
+#                     accept or refuse by courage, mood and level. A blow that would kill ends the duel
+#                     at 1 health; leaving the flag area forfeits; anyone else joining in cancels it.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Duels.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Duels.BotDuelMinutes
+#    NpcBot.NikoCraft.Duels.ChallengeMinutes
+#        Description: About how often (minutes, randomized) regulars near you duel each other, and how
+#                     often one of them may challenge you. 0 = never.
+#        Default:     5, 12
+
+NpcBot.NikoCraft.Duels.BotDuelMinutes = 5
+NpcBot.NikoCraft.Duels.ChallengeMinutes = 12
+
+#
+#    NpcBot.NikoCraft.WorldPvP.Enable
+#        Description: World PvP events with roaming regulars. Raids: a war party of one faction attacks a
+#                     town near your level (your town - defend it - or an enemy town your faction assaults),
+#                     defenders rally, the continent is told; fighting near the town earns bonus honor.
+#                     Bounties: a price on an enemy regular near your level (your rivals first), paid in
+#                     gold and honor when you or your bots kill it within an hour.
+#                     Commands: .worldpvp, .bounty. Requires NpcBot.NikoCraft.Roster.Enable = 1.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.WorldPvP.Enable = 1
+
+#
+#    NpcBot.NikoCraft.WorldPvP.RaidMinutes
+#    NpcBot.NikoCraft.WorldPvP.BountyMinutes
+#        Description: About how often (minutes, randomized) a raid starts while you're in the open world,
+#                     and how often you get a new bounty. 0 = never.
+#        Default:     45, 30
+
+NpcBot.NikoCraft.WorldPvP.RaidMinutes = 45
+NpcBot.NikoCraft.WorldPvP.BountyMinutes = 30
+
+#
+#    NpcBot.NikoCraft.Wintergrasp.Enable
+#        Description: Bots fight in the battle for Wintergrasp. When the battle starts and a player who can
+#                     join it (Wintergrasp.PlayerMinLvl) is in Northrend, level 78+ roaming regulars in
+#                     Northrend are called up and the rest are temporary level 80 war bots. Attackers push
+#                     up two lanes of workshops to the fortress gate and into the courtyard once it falls,
+#                     defenders hold the workshops by the fortress, the courtyard and the inner keep.
+#                     Fallen bots return after 30 seconds; killing enemy bots counts for Wintergrasp rank.
+#                     Command: .wgbots (GM: .wgbots deploy).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Wintergrasp.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Wintergrasp.Attackers
+#    NpcBot.NikoCraft.Wintergrasp.Defenders
+#        Description: Number of bots on the attacking and the defending side (max 30 each).
+#        Default:     10, 8
+
+NpcBot.NikoCraft.Wintergrasp.Attackers = 10
+NpcBot.NikoCraft.Wintergrasp.Defenders = 8
+
+#
+#    NpcBot.NikoCraft.Routines.Enable
+#        Description: Daily routines for the roaming regulars: every so often they walk to a town of their side,
+#                     sell loot / repair at a vendor, rest at the inn (longer at night) or dance and chat in
+#                     front of it (evenings), may take a flight path from there, make camp at night and pick
+#                     herbs / mine ore on their way. Evening = 18-24h, night = 0-7h server time - towns get
+#                     busier in the evening. GM command: .botroutine (on a roaming bot).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Routines.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Routines.TownMinutes
+#        Description: About how often (minutes, randomized) a regular visits a town. Halved in the evening.
+#        Default:     45
+
+NpcBot.NikoCraft.Routines.TownMinutes = 45
+
+#
+#    NpcBot.NikoCraft.Routines.Flights
+#    NpcBot.NikoCraft.Routines.Gathering
+#    NpcBot.NikoCraft.Routines.Campfires
+#        Description: The parts of the routines: flying taxi routes from towns, herbalists and miners taking
+#                     the nodes they pass (never one a player is within 40 yards of), campfires at night.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Routines.Flights = 1
+NpcBot.NikoCraft.Routines.Gathering = 1
+NpcBot.NikoCraft.Routines.Campfires = 1
+
+#
+#    NpcBot.NikoCraft.Tactics.Enable
+#        Description: Formations & tactics presets for your hired bots, saved per character.
+#                     .formation default|line|column|wedge|circle|spread - how they follow you;
+#                     .tactics balanced|focus|protect|passive - who they fight, plus
+#                     .tactics spread [on|off] (ranged bots fan out around the target) and
+#                     .tactics kite [on|off] (ranged bots and healers step away from melee).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Tactics.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Auction.Enable
+#        Description: The living auction house. Roaming regulars keep what they loot (their kills roll the
+#                     creature's loot table, the herbs and ore they gather the node's) and put it up at their
+#                     side's auction house when they visit a town, under their own names. Prices follow the
+#                     item's value and how much of it is on offer. Bots also buy your auctions when the
+#                     buyout is at or under the market price. Command: .ahbots
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Auction.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Auction.MaxAuctions
+#        Description: The most auctions the regulars keep up at one auction house.
+#        Default:     800
+
+NpcBot.NikoCraft.Auction.MaxAuctions = 800
+
+#
+#    NpcBot.NikoCraft.Auction.BuyFromPlayers
+#        Description: Bots buy players' auctions priced at or under the market price.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Auction.BuyFromPlayers = 1
+
+#
+#    NpcBot.NikoCraft.Auction.PriceRate
+#        Description: Multiplier for all market prices (what bots ask and what they pay).
+#        Default:     1.0
+
+NpcBot.NikoCraft.Auction.PriceRate = 1.0
+
+#
+#    NpcBot.NikoCraft.Professions.Enable
+#        Description: Professions for your hired bots: each has a gathering profession (mining, herbalism,
+#                     skinning - out of combat it picks the herbs and veins near you and skins your kills,
+#                     loot goes to you) and a crafting one (.botcraft makes things from your materials:
+#                     trainer recipes up to its skill plus recipes you teach it). Skill grows with use up to
+#                     the bot's level cap. Commands: .botprof, .botcraft
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Professions.Enable = 1
+
+#
+#    NpcBot.NikoCraft.BotGuild.Enable
+#        Description: The bot guild: .botguild join <name> founds one of the bot guilds you see on regulars
+#                     (you lead it) and its regulars join you, topped up to about a dozen. They show in the
+#                     guild window, come and go online like players, talk in guild chat (greetings, gz,
+#                     answers), and an officer calls a meet-up in the nearest capital every hour or two -
+#                     each regular that turns up puts a little into the guild bank. .botguild invite / kick
+#                     recruits or removes regulars.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.BotGuild.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Panel.Enable
+#        Description: Answer the NikoCraft addon panel (/niko in game: your bots, their roles, specs, gear,
+#                     formation and tactics, professions and the NikoCraft info commands in one window).
+#                     The addon is in the repack's client: Interface/AddOns/NikoCraft.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Panel.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Mechanics.Enable
+#        Description: Boss mechanics for your hired bots, from the world table nikocraft_bot_mechanic (vanilla,
+#                     TBC and Wrath dungeons, raids and world bosses): they run out with bombs, keep away from
+#                     void zones, breaths and tail sweeps, stay near or spread out when a fight wants it, kill
+#                     the right adds first, stop hitting reflect shields, interrupt and dispel what matters and
+#                     leave alone what mustn't be dispelled. .botmech shows what's handled where you are;
+#                     .botmech log on records what hits your group so missing mechanics can be added.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Mechanics.Enable = 1
+
+#
+#    NpcBot.NikoCraft.Mechanics.BotsTakePlayerMechanics
+#        Description: Many boss abilities only pick players (bombs, debuffs, marks...), so with bots in your
+#                     group you would get every one of them. With this on they can pick your bots too - and the
+#                     bots handle them with the rules above.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, only players are picked, as in the scripts)
+
+NpcBot.NikoCraft.Mechanics.BotsTakePlayerMechanics = 1
+
+#
+#    NpcBot.NikoCraft.Mechanics.RaidJobs
+#        Description: Raid jobs - the parts of a fight that need someone to click, carry, visit another realm or
+#                     drive something: Razorgore's orb and eggs, Buru's eggs, Ossirian's crystals, Viscidus,
+#                     C'Thun's stomach, Magtheridon's cubes, Netherspite's beams, Kalecgos' spectral realm,
+#                     Kil'jaeden's blue dragons, Hydross, Teron's spirit, Skadi's harpoons, Tharon'ja's skeletons,
+#                     the Four Horsemen's back corners, Thorim, Mimiron, Yogg-Saron's brain room, the Gunship's
+#                     boarding party, Valithria's dream portals and Halion's two realms. Bots pick who does what.
+#        Default:     1 - (Enabled, needs NpcBot.NikoCraft.Mechanics.Enable)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Mechanics.RaidJobs = 1
+
+#
+#    NpcBot.NikoCraft.Vehicles.Enable
+#        Description: Bots use vehicles: your hired bots fight with the vehicles they ride (Flame Leviathan's siege
+#                     engines, demolishers and choppers - they also flee its pursuit and interrupt its Flame Vents -,
+#                     gunship cannons...), and battleground / Wintergrasp bots crew the battle's vehicles: attackers
+#                     drive demolishers, siege engines, catapults and glaive throwers to the enemy gates and walls,
+#                     defenders man the cannons, and Wintergrasp attackers build vehicles at their workshops.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NpcBot.NikoCraft.Vehicles.Enable = 1
+
+#
+#    NikoCraft.Classless.Enable
+#        Description: Classless (docs/CLASSLESS.md in the repack): player characters are Adventurers - they
+#                     learn from every class trainer, spend talent points in any tree, wear any armor and
+#                     weapon and have mana, rage and energy at once. Death Knight trees and trainers stay with
+#                     Death Knights. At startup, characters of the other classes become Adventurers (their
+#                     class is changed in the database; Death Knights stay). Bots are never classless.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+NikoCraft.Classless.Enable = 1
+
+#
+#    NikoCraft.Classless.ExcludeAccounts
+#        Description: Accounts whose characters keep their class (comma-separated account names).
+#        Default:     ""
+
+NikoCraft.Classless.ExcludeAccounts = ""
+
+#
+#    NikoCraft.Classless.TalentPoints
+#    NikoCraft.Classless.TalentPointsLevel
+#        Description: A classless character's talent points: none below level 10, then rising evenly to
+#                     TalentPoints at TalentPointsLevel (0: the level cap - MaxPlayerLevel).
+#        Default:     100, 0
+
+NikoCraft.Classless.TalentPoints = 100
+NikoCraft.Classless.TalentPointsLevel = 0
+
+#
+#    NikoCraft.Levels.Cap
+#        Description: The level cap (docs/LEVELS.md): the highest level a character reaches. Everything up to
+#                     it keeps its level; everything above it is brought down to it and rebalanced - creatures
+#                     (classic base stats at the new level, their spells scaled with them), quests, instance
+#                     doors, the Dungeon Finder, battleground brackets, items (the requirement, and the stats
+#                     scaled to the share of strength they gave at their own level), professions and riding.
+#                     Class spell ranks above the cap stay out of reach. MaxPlayerLevel becomes the cap, and
+#                     characters above it are set to it at startup. A change takes a restart; clear the WoW
+#                     client's Cache folder after one (it keeps the item and quest data it saw).
+#        Default:     0      - (Off: the game's own levels)
+#                     10-79  - (The cap; above the game's top level isn't supported yet)
+#        NikoCraft:   60 - the level cap: 60; what is above it comes down to 60 (NikoCraft, default 0 = off)
+
+NikoCraft.Levels.Cap = 60
+
+#
+#    NikoCraft.Talents.OpenClassWide
+#        Description: The game's class-wide talents - those whose tooltip names a kind of spell, not named
+#                     spells: Impale ("your abilities"), Spell Power ("all spells"), Fire Power ("your Fire
+#                     spells"), Spiritual Healing ("your healing spells") and 19 more (docs/TALENT_REWORK.md,
+#                     "Talents opened") - reach the same kind among a character's other classes' spells and
+#                     Classless spells too. Their own class's spells as the game has it. `.reload config` works.
+#        Default:     1 - (On)
+#                     0 - (Off: each class's talents on its own class's spells only)
+
+NikoCraft.Talents.OpenClassWide = 1
+
+#
+#    NikoCraft.Telegraphs.Enable
+#    NikoCraft.Telegraphs.AutoAttacks
+#    NikoCraft.Telegraphs.Spells
+#        Description: Telegraphs (docs/TELEGRAPHS.md): every enemy announces its attacks before they land - a
+#                     wind-up (a cast bar; the creature stops and keeps facing where it faces) and a shape;
+#                     whoever is outside the shape when it lands dodges it. Players are exempt, and so are
+#                     NPCBots and everything players own. AutoAttacks: a melee swing winds up as a cone in front
+#                     of the creature. Spells: an instant harmful spell gets a wind-up, and any harmful spell
+#                     lands in its shape (a cone, a circle around the caster, a circle where its target stood).
+#                     The NikoCraftTelegraphs addon draws them around you. `.reload config` works.
+#        Default:     1, 1, 1 - (On)
+
+NikoCraft.Telegraphs.Enable = 1
+NikoCraft.Telegraphs.AutoAttacks = 1
+NikoCraft.Telegraphs.Spells = 1
+
+#
+#    NikoCraft.Telegraphs.MeleeWindUpPct
+#    NikoCraft.Telegraphs.SpellWindUp
+#        Description: How long a wind-up lasts. A swing: this share of the creature's attack time (between 0.5
+#                     and 1 sec). An instant spell: this many ms (a spell with a cast time keeps its own).
+#        Default:     35, 1000
+
+NikoCraft.Telegraphs.MeleeWindUpPct = 35
+NikoCraft.Telegraphs.SpellWindUp = 1000
+
+#
+#    NikoCraft.Telegraphs.Ground
+#        Description: Show each telegraph on the ground as it winds up: its shape under the enemy (a red rim
+#                     and a faint inside) and a brighter fill growing from the enemy to the rim - it reaches the
+#                     rim as the attack lands. Needs the NikoCraft client patch (it has the shapes' models).
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.Ground = 1
+
+#
+#    NikoCraft.Telegraphs.SwingPace
+#    NikoCraft.Telegraphs.CasterPace
+#        Description: The pace of telegraphed fights, in %. SwingPace: a creature swings this much slower (200:
+#                     twice as slow - a swing every 4 sec at a 2 sec weapon) and each swing hits as much harder -
+#                     the same damage over time, fewer and weightier swings to step out of (its wind-up grows
+#                     with it, 1-1.5 sec). CasterPace:
+#                     a creature casts this much more often (its script's cast timers) and quicker (cast times,
+#                     never under the spell wind-up); a spell that comes due while it winds up a swing goes
+#                     ahead of the swing.
+#        Default:     200, 150
+
+NikoCraft.Telegraphs.SwingPace = 200
+NikoCraft.Telegraphs.CasterPace = 150
+
+#
+#    NikoCraft.Telegraphs.TumbleReport
+#        Description: After each Tumble, tell the player how far it really went - measured where the player's
+#                     game client says it came down (the server can't fly the lunge itself).
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.TumbleReport = 1
+
+#
+#    NikoCraft.Telegraphs.BotDodge
+#    NikoCraft.Telegraphs.BotDodge.TankSwings
+#        Description: NPCBots step out of telegraphs too. An attack winding up with a bot inside its shape (a
+#                     swing's target; anyone in a spell's) sends it out - if it notices (by its skill: casual
+#                     60%, veteran 85%, gladiator 97%), as quickly as it notices a cast to interrupt - at a run
+#                     to the nearest spot clear of it, or, too far for that in time, with Tumble (its own 5 sec
+#                     cooldown). It stays there, casting nothing on the way, until the attack lands.
+#                     TankSwings: a tank steps out of the swings aimed at it too (off: it takes them and holds
+#                     the enemy where it is; spells it steps out of either way).
+#        Default:     1 - (On), 0 - (Off)
+
+NikoCraft.Telegraphs.BotDodge = 1
+NikoCraft.Telegraphs.BotDodge.TankSwings = 0
+
+#
+#    NikoCraft.Telegraphs.WalkOut
+#        Description: A circle's wind-up is never shorter than walking out of it from the middle at running
+#                     speed, plus a moment to react (10 yards about 1.9 sec, 20 yards about 3.3, at most 4).
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.WalkOut = 1
+
+#
+#    NikoCraft.Telegraphs.Channels
+#        Description: A creature's channels are dodged like its other spells. One at a player (Mind Flay, Drain
+#                     Life, Arcane Missiles): each tick lands where the player stood a moment before it - a small
+#                     circle on the ground - so moving, Tumble or the guard make a tick miss. One over an area
+#                     (Blizzard, Rain of Fire, Volley): its area winds up first, as any area spell's (not bosses').
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.Channels = 1
+
+#
+#    NikoCraft.Telegraphs.Rest
+#        Description: Milliseconds a creature rests after one of its attacks lands (a swing or a spell) before it
+#                     winds up the next - no attack the moment the last one lands.
+#        Default:     1000
+
+NikoCraft.Telegraphs.Rest = 1000
+
+#
+#    NikoCraft.Telegraphs.Variety
+#        Description: Creatures' swings come in kinds and an uneven rhythm: light swings, Heavy Blows (longer
+#                     wind-up, hit hard), Flurries (three quick strikes), Crushing Blows (elites, rares, bosses -
+#                     no guard stops one: dodge it). After a big attack a creature is Exposed (takes 30% more
+#                     damage); attacks perfectly dodged or blocked put it Off Balance - three times and it is
+#                     Staggered (stunned; a boss is Exposed instead). Off: every swing a plain one.
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.Variety = 1
+
+#
+#    NikoCraft.Telegraphs.Moves
+#        Description: Each kind of creature has a signature move it uses 4-8 sec into a fight, then every 10-16 sec,
+#                     in place of a swing - warned and dodged as any spell: wolves and cats Lunge, bears Maul, boars Gore, spiders Web Spit, birds
+#                     Dive, giants/demons/mechanicals Stomp, humanoid fighters Shield Bash, undead Grasp, elementals
+#                     Eruption, dragonkin Wing Buffet, humanoid casters Step Back. Not bosses.
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.Moves = 1
+
+#
+#    NikoCraft.Telegraphs.MobMentality
+#        Description: Mob mentality (docs/TELEGRAPHS.md): enemies fighting one target act as a pack instead of each
+#                     swinging on its own rhythm. Three at a time in melee, each for its turn (2.5-6 sec), the rest
+#                     waiting a few yards out; at most two winding up at once and a beat (0.45 sec) between hits;
+#                     follow-ups (one opens with a Heavy Blow, a Flurry or a spell, another strikes 0.5 sec after -
+#                     from behind when it can); flanking a target who guards a lot; skirmishers cutting off where you
+#                     run; herding you toward a wall; pressing after your Tumble; a pack leader (Pack Leader) whose
+#                     death - or two deaths in quick succession - leaves the pack Shaken; hurt ones run for help or
+#                     fight Desperate. Cunning by creature type (humanoids most, beasts less, the mindless barely)
+#                     and place (dungeons best, elites, the open world least). Bosses keep their own scripts.
+#        Default:     1 - (On)
+
+NikoCraft.Telegraphs.MobMentality = 1
+
+#
+#    NikoCraft.LevelGap.Enable
+#    NikoCraft.LevelGap.Max
+#        Description: The level-gap rules (docs/TELEGRAPHS.md): with every attack telegraphed, skill decides a fight,
+#                     not a level gap. You, your bots, and anything yours (pets, totems, traps) fighting a creature
+#                     more than Max levels above you roll as if Max levels below it - a level 1 against a level 60
+#                     rolls as a 57: melee misses, dodges, parries, blocks, glancing and crushing blows, crits, spell
+#                     hits, level resistance, armor, aggro range, stealth detection. Being the higher one still helps
+#                     as before; PvP and creature against creature are untouched. Health and damage stay.
+#        Default:     1 - (On), 3
+
+NikoCraft.LevelGap.Enable = 1
+NikoCraft.LevelGap.Max = 3
+
+#
+#    NikoCraft.LevelGap.HardEnrages
+#        Description: Hard enrage timers - a boss going berserk after a set time (Patchwerk at 6 minutes, the Lich
+#                     King at 15...). Off: no boss enrages on a timer, so a slow fight can take as long as it needs.
+#                     Health enrages (Frenzy at 30%) stay either way.
+#        Default:     0 - (Off)
+
+NikoCraft.LevelGap.HardEnrages = 0
+
+#
+#    NikoCraft.LevelGap.WoundMinutes
+#        Description: A creature that evades (you ran off, died, vanished, or it couldn't reach you) goes home as
+#                     hurt as it was and doesn't heal for this many minutes out of a fight - pull, rest, come back
+#                     and finish it. 0: it heals at once, the game's own way.
+#        Default:     10
+
+NikoCraft.LevelGap.WoundMinutes = 10
+
+#
+#    NikoCraft.Challenge.Enable
+#    NikoCraft.Challenge.ScaleToYou
+#    NikoCraft.Challenge.BonusLoot
+#        Description: Challenge (docs/CHALLENGE.md). ScaleToYou: a dungeon or raid can be made at your group's
+#                     level ("Scaled to you" in the window at its portal, or Scale to Me on) - every creature at
+#                     your level, with that level's strength. BonusLoot: each boss of a scaled or Mythic+
+#                     instance drops one more item of your level; a Mythic+'s last boss more.
+#        Default:     1, 1, 1 - (On)
+
+NikoCraft.Challenge.Enable = 1
+NikoCraft.Challenge.ScaleToYou = 1
+NikoCraft.Challenge.BonusLoot = 1
+
+#
+#    NikoCraft.Mythic.Enable
+#    NikoCraft.Mythic.HealthPerLevel
+#    NikoCraft.Mythic.DamagePerLevel
+#    NikoCraft.Mythic.BaseMinutes
+#    NikoCraft.Mythic.MinutesPerBoss
+#    NikoCraft.Mythic.DeathPenalty
+#        Description: Mythic+ keystones. Finishing a Heroic or scaled dungeon gives a +2 keystone; chosen in the
+#                     window at its dungeon's portal (Mythic+) the creatures have HealthPerLevel % more
+#                     health and DamagePerLevel % more damage for each level above +1 (compounding), the run has
+#                     BaseMinutes + MinutesPerBoss for each boss, each death costs DeathPenalty seconds, and the
+#                     week's affixes are on. In time: the keystone goes up 1-3 levels; late: down one.
+#        Default:     1 - (On), 8, 8, 10, 7, 5
+
+NikoCraft.Mythic.Enable = 1
+NikoCraft.Mythic.HealthPerLevel = 8
+NikoCraft.Mythic.DamagePerLevel = 8
+NikoCraft.Mythic.BaseMinutes = 10
+NikoCraft.Mythic.MinutesPerBoss = 7
+NikoCraft.Mythic.DeathPenalty = 5
+
+#
+#    NikoCraft.Roguelike.Enable
+#        Description: The roguelike (docs/ROGUELIKE.md, .rogue): an endless run, dungeon after dungeon, alone
+#                     (your bots wait, hidden) - each floor a random dungeon scaled to you, stronger floor by
+#                     floor; its last boss down, pick a boon (a talent of any class, yours for the run). Death
+#                     ends the run; floors cleared become marks that unlock more boons.
+#        Default:     1 - (On)
+
+NikoCraft.Roguelike.Enable = 1
+
+#
+#    NikoCraft.Factionless.Enable
+#        Description: Factionless (docs/FACTIONLESS.md): a new character's first login opens a window - Choose
+#                     your path: the Alliance, the Horde or factionless, with any race. A side against your race
+#                     (a human in the Horde) makes you a full member of it (a native race's standings, its
+#                     language, its battlegrounds, its starting zone). Factionless: no side - both sides'
+#                     cities Neutral, your people (one of 21 neutral peoples, or none) Friendly, you arrive at
+#                     Booty Bay; killing a faction's members lowers your standing, a side's creatures without a
+#                     reputation follow your average standing with its capitals, battlegrounds put you on the
+#                     side that likes you more. Existing characters keep their side (.origin choose re-runs it).
+#                     Off: every character is its race's side again (reputations stay as they are).
+#        Default:     1 - (On)
+
+NikoCraft.Factionless.Enable = 1
+
+#
+#    NikoCraft.Factionless.KillLoss.Normal
+#    NikoCraft.Factionless.KillLoss.Elite
+#    NikoCraft.Factionless.KillLoss.Leader
+#        Description: Factionless: the reputation a factionless character loses with a faction for killing one
+#                     of its members (itself, its bots or its pets) - a normal creature, an elite, a leader
+#                     (a boss: a city's king or warchief). Its allies lose a share too (the game's spillover).
+#                     A side's creature without a reputation of its own costs standing with that side's main
+#                     capital (Stormwind / Orgrimmar). Creatures the game already gives kill reputation for
+#                     keep the game's. Not in battlegrounds. 0 turns one off.
+#        Default:     25, 100, 1000
+
+NikoCraft.Factionless.KillLoss.Normal = 25
+NikoCraft.Factionless.KillLoss.Elite = 100
+NikoCraft.Factionless.KillLoss.Leader = 1000
+
+#
+#    NikoCraft.Mythic.RaidKeys
+#    NikoCraft.Mythic.RaidBaseMinutes
+#    NikoCraft.Mythic.RaidMinutesPerBoss
+#        Description: Raid keystones: beside the dungeon keystone, one for a raid (finishing a Heroic or scaled raid
+#                     gives a +2). Chosen in the window at the raid's portal, it plays as a dungeon's Mythic+ does,
+#                     with RaidBaseMinutes + RaidMinutesPerBoss for each boss on the clock.
+#        Default:     1 - (On), 20, 10
+
+NikoCraft.Mythic.RaidKeys = 1
+NikoCraft.Mythic.RaidBaseMinutes = 20
+NikoCraft.Mythic.RaidMinutesPerBoss = 10
+
+#
+#    NikoCraft.Mythic.Seasons
+#        Description: Mythic+ seasons (each real quarter of the year): a season score from each place's best
+#                     in-time key (10 points a level in a dungeon, 15 in a raid), the leaderboard (/mplus, or the
+#                     window at a portal), and a title at 300, 600, 1000 and 1600 (Challenger, Rival, Duelist,
+#                     Vanquisher).
+#        Default:     1 - (On)
+
+NikoCraft.Mythic.Seasons = 1
+
+#
+#    NikoCraft.Scale.Enable
+#        Description: Scale to Me (docs/SCALING.md): a spell every character knows. While it's on, everything
+#                     meets you at your level: creatures in the open world, quests (no level too high or too
+#                     low, XP and gold at your level), new dungeons, raids and world bosses, loot, and gold
+#                     (a creature's gold, vendor prices, repairs, training, flights).
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled: the spell does nothing)
+
+NikoCraft.Scale.Enable = 1
+
+#
+#    NikoCraft.Scale.SweepMs
+#    NikoCraft.Scale.SweepRange
+#        Description: How often (milliseconds) and how far (yards) the creatures around a character are checked,
+#                     so they follow Scale to Me being turned on or off, and a new level (a creature in a fight
+#                     waits for the fight to end).
+#        Default:     2500, 80
+
+NikoCraft.Scale.SweepMs = 2500
+NikoCraft.Scale.SweepRange = 80
+
+#
+#    NikoCraft.Loot.Scale
+#    NikoCraft.Loot.LevelStep
+#        Description: Loot made at your level (docs/SCALING.md): with Scale to Me on, equipment that drops for you
+#                     or that a quest gives is made for your level - its stats, armor, damage, price. The client
+#                     patch carries a copy of each item for each level (start the server once after a change,
+#                     then deploy). LevelStep: copies every N levels instead of every level (a smaller patch).
+#        Default:     1 - (On), 1
+
+NikoCraft.Loot.Scale = 1
+NikoCraft.Loot.LevelStep = 1
+
+#
+#    NikoCraft.Portal.Enable
+#        Description: The window at the portal (docs/SCALING.md): stepping into a dungeon's or raid's portal opens
+#                     a window first - Normal, Heroic, Scaled to you, Mythic+, a roguelike run, a raid's size -
+#                     and Enter takes you in. An instance you're already bound to lets you straight in.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled: portals take you straight in; Scale to Me still scales new instances)
+
+NikoCraft.Portal.Enable = 1
+
+#
+#    NikoCraft.Naxx40.Enable
+#        Description: The 40-player, level 60 Naxxramas (docs/NAXX40.md): the way in - Archmage Angela Dosantos
+#                     at Light's Hope Chapel and the Necromantic Runestone in Plaguewood.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled - the gossip line goes, the runestone refuses)
+
+NikoCraft.Naxx40.Enable = 1
+
+#
+#    NikoCraft.Naxx40.Attunement
+#        Description: Ask for vanilla's attunement first (The Dread Citadel - Naxxramas: Angela's quests,
+#                     Argent Dawn Honored and 60 gold / Revered 30 gold / Exalted free).
+#        Default:     0 - (No attunement needed)
+#                     1 - (Attunement needed)
+
+NikoCraft.Naxx40.Attunement = 0
+
+#
+#    NikoCraft.Tanking.Enable
+#    NikoCraft.Tanking.HitThreat
+#    NikoCraft.Tanking.DamageThreat
+#    NikoCraft.Tanking.ThreatHalfLife
+#        Description: Tanking (docs/TANKING.md): enemies go for whoever they hurt. Each point of damage a
+#                     telegraphing enemy deals you gives you HitThreat % threat on it (a blocked hit counts what
+#                     it would have dealt); damage and healing give DamageThreat % of their old threat; an
+#                     enemy's threat on everyone halves every ThreatHalfLife seconds (0: it doesn't fade).
+#                     Only telegraphing enemies (NikoCraft.Telegraphs.Enable) - PvP is untouched.
+#        Default:     1 - (On), 500, 20, 6
+
+NikoCraft.Tanking.Enable = 1
+NikoCraft.Tanking.HitThreat = 500
+NikoCraft.Tanking.DamageThreat = 20
+NikoCraft.Tanking.ThreatHalfLife = 6
+
+#
+#    NikoCraft.Tanking.Guard
+#    NikoCraft.Tanking.GuardHealthPct
+#    NikoCraft.Tanking.GuardSpellCost
+#    NikoCraft.Tanking.GuardRefill
+#    NikoCraft.Tanking.GuardBreak
+#    NikoCraft.Tanking.PerfectWindow
+#        Description: The guard, held (the NikoCraftGuard addon: mouse button 4). A shield or Bear Form blocks,
+#                     a Death Knight / Blade Wall / Evasive Guard parries: any telegraphed attack from the front
+#                     then does nothing. The guard bar holds blocked damage worth GuardHealthPct % of your maximum
+#                     health (a spell drains GuardSpellCost % of its damage); it refills in GuardRefill seconds
+#                     from a second after you let go; the hit that would empty it gets through and the guard is
+#                     broken for GuardBreak seconds. Raised within PerfectWindow ms before the hit: a perfect
+#                     block - free, and a little of your resource. No auto-attack swings while guarding.
+#        Default:     1 - (On), 50, 200, 4, 4, 250
+
+NikoCraft.Tanking.Guard = 1
+NikoCraft.Tanking.GuardHealthPct = 50
+NikoCraft.Tanking.GuardSpellCost = 200
+NikoCraft.Tanking.GuardRefill = 4
+NikoCraft.Tanking.GuardBreak = 4
+NikoCraft.Tanking.PerfectWindow = 250
+
+#
+#    NikoCraft.Tanking.BotCooldownAt
+#    NikoCraft.Tanking.BotGuardSpells
+#        Description: Tank bots and the tank kit (docs/TANKING.md "Bots"). A tank bot uses its block cooldown
+#                     (Shield Block, Holy Shield, Dancing Rune Weapon) when its guard bar is under BotCooldownAt %
+#                     while hits keep coming, or at once for a hit the bar can't take - so its guard can't break.
+#                     BotGuardSpells: a tank bot guards a telegraphed spell from in front with it inside (a breath,
+#                     a clap, a bolt) instead of stepping out of it, when its guard can take it (0: it steps out of
+#                     every spell, as before).
+#        Default:     40, 1 - (On)
+
+NikoCraft.Tanking.BotCooldownAt = 40
+NikoCraft.Tanking.BotGuardSpells = 1
+
+#
+#    NikoCraft.Vigor.Enable
+#    NikoCraft.Vigor.Max
+#    NikoCraft.Vigor.SprintSpeed
+#    NikoCraft.Vigor.SprintDrain
+#        Description: Sprint and Vigor (docs/VIGOR.md). Every player has a Vigor bar (the Focus power; under the
+#                     player frame) of Max points - a classless character in heavy armor a point less per point of
+#                     armor weight. Hold Shift while running on foot (the NikoCraftVigor addon) to sprint: SprintSpeed %
+#                     faster (200 = 3x; 100 = 2x), spending SprintDrain Vigor a second
+#                     (heavy armor drains faster, the Pathfinder perk slower). A faster speed buff (a rogue's Sprint)
+#                     wins: the sprint then adds and costs nothing. No sprint mounted, swimming, walking or backing up.
+#        Default:     1 - (On), 100, 200, 10
+
+NikoCraft.Vigor.Enable = 1
+NikoCraft.Vigor.Max = 100
+NikoCraft.Vigor.SprintSpeed = 200
+NikoCraft.Vigor.SprintDrain = 10
+
+#
+#    NikoCraft.Vigor.Regen
+#    NikoCraft.Vigor.RegenCombat
+#    NikoCraft.Vigor.RegenDelay
+#    NikoCraft.Vigor.PunchRegenDelay
+#    NikoCraft.Vigor.WindedPct
+#    NikoCraft.Vigor.WindedSlow
+#        Description: Vigor comes back Regen a second out of combat, RegenCombat in combat, from RegenDelay ms after
+#                     you last spent it (from PunchRegenDelay ms after a punch - no perk shortens that one) - four
+#                     times as fast while eating or drinking, a quarter faster Well Fed.
+#                     Run dry and you are Winded: WindedSlow % slower, no sprint until WindedPct % is back.
+#        Default:     12, 6, 1000, 3000, 25, 20
+
+NikoCraft.Vigor.Regen = 12
+NikoCraft.Vigor.RegenCombat = 6
+NikoCraft.Vigor.RegenDelay = 1000
+NikoCraft.Vigor.PunchRegenDelay = 3000
+NikoCraft.Vigor.WindedPct = 25
+NikoCraft.Vigor.WindedSlow = 20
+
+#
+#    NikoCraft.GlobalCooldown
+#        Description: The global cooldown a player's spells and abilities start, in ms (the game's: 1000 to 1500).
+#                     The client patch gives the client's spells the same (tools/client-patch/build.py reads this
+#                     setting); change it, then deploy and restart WoW. 0: the game's own.
+#        Default:     500
+
+NikoCraft.GlobalCooldown = 500
+
+#
+#    NikoCraft.Vigor.Loud
+#    NikoCraft.Vigor.LungeCost
+#    NikoCraft.Vigor.DiveCost
+#    NikoCraft.Vigor.DivePct
+#    NikoCraft.Vigor.Potion
+#        Description: Sprinting is loud: enemies notice you Loud yards further away. Sprinting into an attack on an
+#                     enemy out of reach (up to 12 yards) is a Running Lunge: you charge in and the first hit lands
+#                     30% harder, for LungeCost Vigor. A Tumble while sprinting is a dive: DivePct % as far, for
+#                     DiveCost Vigor. A potion gives Potion Vigor back.
+#        Default:     10, 20, 15, 150, 40
+
+NikoCraft.Vigor.Loud = 10
+NikoCraft.Vigor.LungeCost = 20
+NikoCraft.Vigor.DiveCost = 15
+NikoCraft.Vigor.DivePct = 150
+NikoCraft.Vigor.Potion = 40
+
+#
+#    NikoCraft.Vigor.CreaturesTire
+#    NikoCraft.Vigor.TireSeconds
+#        Description: Enemies tire too: one that chases you TireSeconds out of reach while you run is Winded for
+#                     4 sec (35% slower) - an opening. Not the mindless (undead, elementals, machines), not bosses.
+#        Default:     1 - (On), 8
+
+NikoCraft.Vigor.CreaturesTire = 1
+NikoCraft.Vigor.TireSeconds = 8
+
+#
+#    NikoCraft.Vigor.Combos
+#    NikoCraft.Vigor.ChainWindow
+#    NikoCraft.Vigor.PerfectRestore
+#    NikoCraft.Vigor.SecondTumbleCost
+#        Description: Vigor combos (docs/VIGOR.md). The punch (Armless Strike) has no cooldown and costs Vigor. Melee
+#                     abilities landed one after another - each within ChainWindow ms of the last - chain; the third
+#                     is a finisher: the enemy is Knocked Down (a boss Exposed; once in 8 sec), and by your main hand
+#                     a bleed (dagger), a harder blow (one-handed sword; right after a perfect block
+#                     or a Tumble through, its next melee ability is a riposte - a finisher of its own), Off
+#                     Balance twice (one-handed axe or mace), a sweep of the others in front (two-handers, polearms),
+#                     a knockback (staff) or two more strikes (bare hands, fist weapons); half again as hard on an
+#                     Exposed or Staggered enemy. A perfect block or a Tumble through an attack gives PerfectRestore
+#                     Vigor back. Tumble pressed while it cools down: a second Tumble for SecondTumbleCost Vigor, once
+#                     a cooldown. Bots land finishers by their skill. Only against creatures.
+#        Default:     1 - (On), 2500, 15, 30
+
+NikoCraft.Vigor.Combos = 1
+NikoCraft.Vigor.ChainWindow = 2500
+NikoCraft.Vigor.PerfectRestore = 15
+NikoCraft.Vigor.SecondTumbleCost = 30
+
+#
+#    NikoCraft.Treasure.Enable
+#    NikoCraft.Treasure.RefillDays
+#    NikoCraft.Treasure.LevelXpPct
+#    NikoCraft.Treasure.Shards
+#        Description: Treasure (docs/TREASURE.md). Minichests - tiny chests hidden across the world - give LevelXpPct %
+#                     of a level's experience (gold instead at the level cap), gold by level, one to three rare or epic
+#                     pieces of gear for your level, sometimes a bag, and Shards Glimmershards (always). One you
+#                     opened is gone for you and refills RefillDays days later. Glimmershards buy talent points past
+#                     the 100, skill points, the Bottomless Bag and more in the treasure shop (the NikoCraftTreasure
+#                     addon, /treasure). Off: no minichests to open, no shop, no Bottomless Bag.
+#        Default:     1 - (On), 7, 100, 50
+
+NikoCraft.Treasure.Enable = 1
+NikoCraft.Treasure.RefillDays = 7
+NikoCraft.Treasure.LevelXpPct = 100
+NikoCraft.Treasure.Shards = 50
+
+
+#
+#    NikoCraft.Perks.Enable
+#    NikoCraft.Perks.PointsPerLevel
+#        Description: Perk points (classless, docs/CLASSLESS.md): a classless character earns PointsPerLevel
+#                     for every level above 1 and spends them on ranks of perks - attributes, Willpower,
+#                     weapon families, defense, resources, professions - in the talent window's Perks tab.
+#                     Ranks cost 25 / 50 / 100 / 200 / 400 and need level 1 / 10 / 20 / 40 / 60; taking them
+#                     back is free. Players only.
+#        Default:     1, 100
+
+NikoCraft.Perks.Enable = 1
+NikoCraft.Perks.PointsPerLevel = 100
+
+#
+#    NikoCraft.Perks.AchievementPointsPerPoint
+#        Description: One more perk point for every this many achievement points (exploration achievements
+#                     included). 0: none.
+#        Default:     10
+
+NikoCraft.Perks.AchievementPointsPerPoint = 10
+
+#
+###################################################################################################

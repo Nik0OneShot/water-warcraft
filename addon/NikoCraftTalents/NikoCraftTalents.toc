@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: NikoCraft Talents
+## Notes: A wide talent window: all your talent trees side by side (every class's, for a classless character), sized to fit their layout. Opens on N. /nct
+## Author: NikoCraft
+## Version: 1.3
+## SavedVariables: NCTalentsDB
+
+ClassTrees.lua
+Data.lua
+UI.lua
+Perks.lua

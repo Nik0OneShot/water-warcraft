@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: NikoCraft Treasure
+## Notes: Treasure (docs/TREASURE.md): the Glimmershard shop, the Bottomless Bag's window, the minichests you found by zone. /treasure, the minimap button, or right-click the Bottomless Bag.
+## Author: NikoCraft
+## Version: 1.0
+## SavedVariables: NCTreasureDB
+
+Treasure.lua
